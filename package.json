@@ -1,0 +1,21 @@
+{
+  "name": "catalan-web-qa",
+  "version": "0.1.0",
+  "description": "Browser QA for Catalan-first websites: breakable pronominal hyphens (fer-ho), overflow from 320 to 1920 px, keyboard focus, WCAG 2.2 AA and network hygiene.",
+  "type": "module",
+  "bin": { "catalan-web-qa": "bin/catalan-web-qa.mjs" },
+  "exports": { "./hyphens": "./lib/hyphens.mjs", "./serve": "./lib/serve.mjs" },
+  "files": ["bin", "checks", "lib", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "example": "node bin/catalan-web-qa.mjs all --dir example/good",
+    "example:bad": "node bin/catalan-web-qa.mjs all --dir example/bad"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["catalan", "català", "qa", "accessibility", "wcag", "playwright", "typography", "hyphen", "i18n"],
+  "license": "MIT",
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.48.0"
+  }
+}
